@@ -1,0 +1,74 @@
+@model Vehiculo
+@{
+    ViewData["Title"] = "Registrar vehículo";
+    var propietarios = (List<Propietario>)ViewBag.Propietarios;
+}
+
+<div class="page-header">
+    <div>
+        <div class="page-eyebrow">Registro vehicular</div>
+        <h1 style="font-size:1.6rem; margin:0;">Registrar vehículo</h1>
+    </div>
+</div>
+
+<div class="card-surface" style="max-width:720px;">
+    <form method="post" asp-action="Create">
+        @Html.AntiForgeryToken()
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Placa</label>
+                <input asp-for="Placa" class="form-control" placeholder="P-123ABC" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Marca</label>
+                <input asp-for="Marca" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Modelo</label>
+                <input asp-for="Modelo" class="form-control" required />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Año</label>
+                <input asp-for="Anio" type="number" class="form-control" min="1950" max="2100" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Color</label>
+                <input asp-for="Color" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Tipo</label>
+                <select asp-for="Tipo" class="form-select" asp-items="Html.GetEnumSelectList<TipoVehiculo>()"></select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Número de chasis</label>
+                <input asp-for="NumeroChasis" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Número de motor</label>
+                <input asp-for="NumeroMotor" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Estado</label>
+                <select asp-for="Estado" class="form-select" asp-items="Html.GetEnumSelectList<EstadoVehiculo>()"></select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Propietario</label>
+                <select asp-for="PropietarioId" class="form-select" required>
+                    <option value="">-- Seleccionar --</option>
+                    @foreach (var p in propietarios)
+                    {
+                        <option value="@p.Id">@p.NombreCompleto() — DPI @p.DPI</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary-plate">Guardar registro</button>
+            <a asp-action="Index" class="btn btn-outline-plate">Cancelar</a>
+        </div>
+    </form>
+</div>

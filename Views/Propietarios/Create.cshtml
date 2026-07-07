@@ -1,0 +1,48 @@
+@model Propietario
+@{
+    ViewData["Title"] = "Registrar propietario";
+}
+
+<div class="page-header">
+    <div>
+        <div class="page-eyebrow">Registro vehicular</div>
+        <h1 style="font-size:1.6rem; margin:0;">Registrar propietario</h1>
+    </div>
+</div>
+
+<div class="card-surface" style="max-width:640px;">
+    <form method="post" asp-action="Create">
+        @Html.AntiForgeryToken()
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Nombres</label>
+                <input asp-for="Nombres" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Apellidos</label>
+                <input asp-for="Apellidos" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">DPI</label>
+                <input asp-for="DPI" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Teléfono</label>
+                <input asp-for="Telefono" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Email</label>
+                <input asp-for="Email" type="email" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Dirección</label>
+                <input asp-for="Direccion" class="form-control" />
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary-plate">Guardar</button>
+            <a asp-action="Index" class="btn btn-outline-plate">Cancelar</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Panel";
+}
+
+<div class="page-header">
+    <div>
+        <div class="page-eyebrow">Panel general</div>
+        <h1 style="font-size:1.6rem; margin:0;">Resumen del registro</h1>
+    </div>
+    <a asp-controller="Vehiculos" asp-action="Create" class="btn btn-primary-plate">
+        <i class="bi bi-plus-lg"></i> Registrar vehículo
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value">@ViewBag.TotalVehiculos</div>
+            <div class="stat-label">Vehículos registrados</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value">@ViewBag.TotalPropietarios</div>
+            <div class="stat-label">Propietarios</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color:var(--ok)">@ViewBag.VehiculosActivos</div>
+            <div class="stat-label">Activos</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color:var(--danger)">@ViewBag.VehiculosRobados</div>
+            <div class="stat-label">Reportados robados</div>
+        </div>
+    </div>
+</div>
+
+<div class="card-surface">
+    <h5 class="mb-3">Acciones rápidas</h5>
+    <div class="d-flex gap-2 flex-wrap">
+        <a asp-controller="Vehiculos" asp-action="Index" class="btn btn-outline-plate">
+            <i class="bi bi-car-front"></i> Ver todos los vehículos
+        </a>
+        <a asp-controller="Propietarios" asp-action="Create" class="btn btn-outline-plate">
+            <i class="bi bi-person-plus"></i> Registrar propietario
+        </a>
+        <a asp-controller="Vehiculos" asp-action="ExportarPdf" class="btn btn-outline-plate">
+            <i class="bi bi-file-earmark-pdf"></i> Reporte PDF general
+        </a>
+        <a asp-controller="Vehiculos" asp-action="ExportarExcel" class="btn btn-outline-plate">
+            <i class="bi bi-file-earmark-excel"></i> Reporte Excel general
+        </a>
+    </div>
+</div>

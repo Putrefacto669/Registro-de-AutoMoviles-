@@ -1,0 +1,45 @@
+@model Vehiculo
+@{
+    ViewData["Title"] = "Detalle del vehículo";
+}
+
+<div class="page-header">
+    <div>
+        <div class="page-eyebrow">Registro vehicular</div>
+        <h1 style="font-size:1.6rem; margin:0;">@Model.Marca @Model.Modelo <span class="plate-tag">@Model.Placa</span></h1>
+    </div>
+    <span class="status-badge status-@Model.Estado.ToString().ToLower()">@Model.Estado</span>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card-surface">
+            <h5 class="mb-3">Datos del vehículo</h5>
+            <dl class="row mb-0 small">
+                <dt class="col-5 text-muted">Tipo</dt><dd class="col-7">@Model.Tipo</dd>
+                <dt class="col-5 text-muted">Año</dt><dd class="col-7">@Model.Anio</dd>
+                <dt class="col-5 text-muted">Color</dt><dd class="col-7">@Model.Color</dd>
+                <dt class="col-5 text-muted">Chasis</dt><dd class="col-7">@Model.NumeroChasis</dd>
+                <dt class="col-5 text-muted">Motor</dt><dd class="col-7">@Model.NumeroMotor</dd>
+                <dt class="col-5 text-muted">Fecha de registro</dt><dd class="col-7">@Model.FechaRegistro.ToString("dd/MM/yyyy")</dd>
+            </dl>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-surface">
+            <h5 class="mb-3">Propietario</h5>
+            @if (Model.Propietario != null)
+            {
+                <dl class="row mb-0 small">
+                    <dt class="col-5 text-muted">Nombre</dt><dd class="col-7">@Model.Propietario.NombreCompleto()</dd>
+                    <dt class="col-5 text-muted">DPI</dt><dd class="col-7">@Model.Propietario.DPI</dd>
+                </dl>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-plate">Editar</a>
+    <a asp-action="Index" class="btn btn-outline-plate">Volver al listado</a>
+</div>

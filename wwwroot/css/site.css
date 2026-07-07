@@ -1,0 +1,363 @@
+/* ============================================
+   Registro Vehicular — sistema de diseño
+   Paleta: navy institucional + acento "placa"
+   ============================================ */
+
+:root {
+  --navy-950: #0f1830;
+  --navy-900: #14213d;
+  --navy-800: #1c2c4e;
+  --steel-600: #2a6f97;
+  --steel-400: #5c9ec9;
+  --plate-yellow: #ffc857;
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --text: #1b1f27;
+  --text-muted: #667085;
+  --border: #e2e6ec;
+
+  --ok: #2d9c6f;
+  --warn: #e8a33d;
+  --danger: #d64545;
+  --neutral: #8b93a1;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+}
+
+h1, h2, h3, h4, .brand-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Layout shell ---------- */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: var(--navy-900);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 24px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.brand-plate {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  background: var(--plate-yellow);
+  color: var(--navy-950);
+  border: 2px solid var(--navy-950);
+  border-radius: 4px;
+  padding: 4px 8px;
+  letter-spacing: 0.05em;
+  font-size: 0.95rem;
+}
+
+.brand-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.55);
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-link {
+  color: rgba(255,255,255,0.75);
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: var(--navy-800);
+  color: #fff;
+}
+
+.nav-link.active {
+  background: var(--steel-600);
+  color: #fff;
+}
+
+.sidebar-footer {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 10px;
+}
+
+.logout-link {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.82rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logout-link:hover { color: #fff; }
+
+.main-content {
+  flex: 1;
+  padding: 32px 40px;
+  max-width: 1400px;
+}
+
+/* ---------- Cards & surfaces ---------- */
+
+.card-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card .stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.stat-card .stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--accent-tint, rgba(42,111,151,0.08));
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-primary-plate {
+  background: var(--navy-900);
+  border: none;
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: background 0.15s ease;
+}
+
+.btn-primary-plate:hover {
+  background: var(--steel-600);
+  color: #fff;
+}
+
+.btn-outline-plate {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.btn-outline-plate:hover {
+  border-color: var(--steel-600);
+  color: var(--steel-600);
+}
+
+/* ---------- Plate badge (matricula) ---------- */
+
+.plate-tag {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  background: #fff;
+  border: 2px solid var(--navy-900);
+  border-radius: 5px;
+  padding: 3px 10px;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  color: var(--navy-900);
+  display: inline-block;
+}
+
+/* ---------- Status badges ---------- */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.status-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-activo    { background: rgba(45,156,111,0.12); color: var(--ok); }
+.status-suspendido{ background: rgba(232,163,61,0.14); color: var(--warn); }
+.status-robado    { background: rgba(214,69,69,0.12); color: var(--danger); }
+.status-debaja    { background: rgba(139,147,161,0.14); color: var(--neutral); }
+
+/* ---------- Tables ---------- */
+
+.table-clean thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border);
+  font-weight: 600;
+  padding: 12px;
+}
+
+.table-clean tbody td {
+  padding: 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-clean tbody tr:hover {
+  background: rgba(42,111,151,0.03);
+}
+
+/* ---------- Page header ---------- */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-eyebrow {
+  font-size: 0.75rem;
+  color: var(--steel-600);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* ---------- Login page ---------- */
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--steel-600) 130%);
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(15,24,48,0.35);
+}
+
+.login-plate {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  background: var(--plate-yellow);
+  color: var(--navy-950);
+  border: 2px solid var(--navy-950);
+  border-radius: 6px;
+  padding: 6px 14px;
+  letter-spacing: 0.08em;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.form-control:focus {
+  border-color: var(--steel-600);
+  box-shadow: 0 0 0 3px rgba(42,111,151,0.15);
+}
+
+.alert-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main-content { padding: 20px; }
+}
